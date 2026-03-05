@@ -212,7 +212,7 @@ export default defineComponent({
           eui: _form.eui,
           energySources: _form.energySourceList.sourcesValues,
           energyUse: energyUse,
-          emissions: useCalculatorUtils().computeGhGsFromSourcesList(_form.energySourceList.sourcesValues, props.scenario.year, 'percent', energyUse),
+          emissions: useCalculatorUtils().computeGhGsFromSourcesList(t, '', _form.energySourceList.sourcesValues, props.scenario.year, 'percent', energyUse),
         };
       });
 

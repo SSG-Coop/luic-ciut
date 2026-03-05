@@ -229,6 +229,7 @@ export default defineComponent({
         const energyUse = energyUseZero
           ? 0
           : useCalculatorUtils().computeTransportEnergyFromSourcesList(
+            t,
               _form.energySourceList.sourcesValues,
               _form.transportationType,
               _form.quantity * totalHomes
@@ -244,6 +245,8 @@ export default defineComponent({
           emissions: energyUseZero
             ? activeEmissions
             : useCalculatorUtils().computeGhGsFromSourcesList(
+                t,
+                "",
                 _form.energySourceList.sourcesValues,
                 props.scenario.year,
                 "percent",
