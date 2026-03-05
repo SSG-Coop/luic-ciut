@@ -62,7 +62,7 @@
 // # © Copyright 2023, LUIC-CIUT's Contributors
 import { ref, watch, defineComponent, onMounted } from "vue";
 import ruleUtils from "@/utils/ruleUtils.js";
-import servicesConfig from "@/config/services.js";
+import { servicesConfig } from 'luic-calculator-core';
 
 export default defineComponent({
   name: "ServiceTypeInputCard",

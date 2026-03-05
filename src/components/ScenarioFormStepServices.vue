@@ -40,8 +40,7 @@
 <script>
 // # © Copyright 2023, LUIC-CIUT's Contributors
 import { ref, computed, watch, defineComponent } from "vue";
-import neighbourhoodTypesConfig from "@/config/neighbourhoodTypes.js";
-import servicesConfig from "@/config/services.js";
+import { neighbourhoodTypesConfig, servicesConfig } from 'luic-calculator-core';
 import ruleUtils from "@/utils/ruleUtils.js";
 import scenarioUtils from "@/utils/scenarioUtils";
 import ServiceTypeInputCard from "@/components/ServiceTypeInputCard.vue";

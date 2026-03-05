@@ -60,7 +60,7 @@
 // # © Copyright 2023, LUIC-CIUT's Contributors
 import { ref, watch, defineComponent, onMounted } from "vue";
 import ruleUtils from "@/utils/ruleUtils.js";
-import infrastructureConfig from "@/config/infrastructure.js";
+import { infrastructureConfig } from 'luic-calculator-core';
 
 export default defineComponent({
   name: "InfrastructureTypeInputCard",

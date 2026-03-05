@@ -58,7 +58,7 @@
 // # © Copyright 2023, LUIC-CIUT's Contributors
 import { ref, watch, defineComponent, onMounted, computed } from "vue";
 import ruleUtils from "@/utils/ruleUtils.js";
-import buildingsConfig from "@/config/buildings";
+import { buildingsConfig } from 'luic-calculator-core';
 import EnergySourceList from "@/components/EnergySourceList.vue";
 import BuildingCodeSnippet from "@/components/BuildingCodeSnippet.vue";
 

@@ -38,8 +38,8 @@
 // # © Copyright 2023, LUIC-CIUT's Contributors
 import { ref, watch, defineComponent } from "vue";
 import { useI18n } from "vue-i18n";
-import neighbourhoodTypesConfig from "@/config/neighbourhoodTypes.js";
-import buildingsConfig from "@/config/buildings.js";
+import { neighbourhoodTypesConfig } from 'luic-calculator-core';
+import { buildingsConfig } from 'luic-calculator-core';
 import ruleUtils from "@/utils/ruleUtils.js";
 import RevenueSourceInputCard from "@/components/RevenueSourceInputCard.vue";
 

@@ -42,10 +42,10 @@
 <script>
 // # © Copyright 2023, LUIC-CIUT's Contributors
 import { ref, watch, defineComponent } from "vue";
-import neighbourhoodTypesConfig from "@/config/neighbourhoodTypes.js";
-import buildingsConfig from "@/config/buildings.js";
+import { neighbourhoodTypesConfig } from 'luic-calculator-core';
+import { buildingsConfig } from 'luic-calculator-core';
 import ruleUtils from "@/utils/ruleUtils.js";
-import useCalculatorUtils from "@/utils/calculatorUtils";
+import { useCalculatorUtils } from 'luic-calculator-core';
 import scenarioUtils from "@/utils/scenarioUtils";
 import BuildingTypeInputCard from "@/components/BuildingTypeInputCard.vue";
 

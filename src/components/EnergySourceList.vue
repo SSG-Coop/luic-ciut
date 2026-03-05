@@ -44,8 +44,8 @@
 // # © Copyright 2023, LUIC-CIUT's Contributors
 import { ref, computed, watch, defineComponent } from "vue";
 import { useI18n } from "vue-i18n";
-import energySourcesConfig from "@/config/energySources.js";
-import useCalculatorUtils from "@/utils/calculatorUtils.js";
+import { energySourcesConfig } from 'luic-calculator-core';
+import { useCalculatorUtils } from 'luic-calculator-core';
 import EnergySourceInputCard from "@/components/EnergySourceInputCard.vue";
 
 export default defineComponent({

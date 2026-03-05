@@ -2,9 +2,9 @@
  * © Copyright 2023, LUIC-CIUT's Contributors
  * excel helper utilities for populating and formatting ranges/cells specifically for scenarios, scenario summaries
  */
-import i18n from "@/plugins/i18n";
-import genericUtils from "@/utils/genericUtils";
-import energySourcesConfig from "@/config/energySources";
+import i18n from '@/plugins/i18n';
+import genericUtils from '@/utils/genericUtils';
+import { energySourcesConfig } from 'luic-calculator-core';
 import {
   formatRange,
   getDynamicRange,
@@ -673,8 +673,7 @@ const populateScenarioSectorCosts = (
       );
       // format totals
       range = sheet.getRange(
-        `C${currRow + scenarioObjData.length}:D${
-          currRow + scenarioObjData.length
+        `C${currRow + scenarioObjData.length}:D${currRow + scenarioObjData.length
         }`
       );
       formatRange(range, cellSubheadingFontFormat);
@@ -773,11 +772,11 @@ const populateEmissionsFactors = (sheet, yearIndex, energySources, currRow) => {
         : "MJ";
     const srcTotal = !Array.isArray(energySources[src].emissionsFactors["CO2"])
       ? energySources[src].emissionsFactors["CO2"] +
-        energySources[src].emissionsFactors["CH4"] +
-        energySources[src].emissionsFactors["N2O"]
+      energySources[src].emissionsFactors["CH4"] +
+      energySources[src].emissionsFactors["N2O"]
       : energySources[src].emissionsFactors["CO2"][yearIndex] +
-        energySources[src].emissionsFactors["CH4"][yearIndex] +
-        energySources[src].emissionsFactors["N2O"][yearIndex];
+      energySources[src].emissionsFactors["CH4"][yearIndex] +
+      energySources[src].emissionsFactors["N2O"][yearIndex];
     let reference = "";
     if (
       "references" in energySources[src] &&

@@ -14,6 +14,7 @@
     "axios": "^1.4.0",
     "convert-units": "^3.0.0-beta.5",
     "core-js": "^3.30.1",
+    "luic-calculator-core": "github:SSG-Coop/luic-calculator-core",
     "pinia": "^2.0.35",
     "roboto-fontface": "*",
     "uuid": "^9.0.0",

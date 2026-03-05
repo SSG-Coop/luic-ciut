@@ -42,8 +42,8 @@
 <script>
 // # © Copyright 2023, LUIC-CIUT's Contributors
 import { ref, watch, defineComponent } from "vue";
-import neighbourhoodTypesConfig from "@/config/neighbourhoodTypes.js";
-import infrastructureConfig from "@/config/infrastructure.js";
+import { neighbourhoodTypesConfig } from 'luic-calculator-core';
+import { infrastructureConfig } from 'luic-calculator-core';
 import ruleUtils from "@/utils/ruleUtils.js";
 import InfrastructureTypeInputCard from "@/components/InfrastructureTypeInputCard.vue";
 

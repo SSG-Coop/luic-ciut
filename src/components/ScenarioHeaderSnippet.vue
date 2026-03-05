@@ -26,7 +26,7 @@
 <script>
 // # © Copyright 2023, LUIC-CIUT's Contributors
 import { defineComponent, computed } from "vue";
-import neighbourhoodTypesConfig from "@/config/neighbourhoodTypes.js";
+import { neighbourhoodTypesConfig } from 'luic-calculator-core';
 
 export default defineComponent({
   name: "ScenarioHeaderSnippet",

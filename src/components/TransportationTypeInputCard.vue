@@ -43,7 +43,7 @@
 <script>
 // # © Copyright 2023, LUIC-CIUT's Contributors
 import { ref, computed, watch, defineComponent, onMounted } from "vue";
-import transportationConfig from "@/config/transportation.js";
+import { transportationConfig } from 'luic-calculator-core';
 import EnergySourceList from "@/components/EnergySourceList.vue";
 
 export default defineComponent({

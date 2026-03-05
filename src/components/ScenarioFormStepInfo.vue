@@ -71,8 +71,8 @@
 // # © Copyright 2023, LUIC-CIUT's Contributors
 import { ref, onBeforeMount, defineComponent } from "vue";
 import { v4 as uuidv4 } from "uuid";
-import regionsConfig from "@/config/regions.js";
-import neighbourhoodTypesConfig from "@/config/neighbourhoodTypes.js";
+import { regionsConfig } from 'luic-calculator-core';
+import { neighbourhoodTypesConfig } from 'luic-calculator-core';
 import ruleUtils from "@/utils/ruleUtils.js";
 import ScenarioHeaderSnippet from "@/components/ScenarioHeaderSnippet.vue";
 

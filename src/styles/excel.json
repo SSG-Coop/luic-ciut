@@ -1,0 +1,86 @@
+{
+  "fonts": {
+    "heading": {
+      "bold": true,
+      "size": 14,
+      "color": "#000000"
+    },
+    "headingWhite": {
+      "bold": true,
+      "size": 14,
+      "color": "#FFFFFF"
+    },
+    "subheading": {
+      "bold": true,
+      "size": 12,
+      "color": "#000000"
+    },
+    "plain": {
+      "bold": false,
+      "size": 12,
+      "color": "#000000"
+    },
+    "small": {
+      "bold": false,
+      "size": 9,
+      "color": "#000000"
+    },
+    "smallItalic": {
+      "bold": false,
+      "italic": true,
+      "size": 12,
+      "color": "#000000"
+    },
+    "title": {
+      "bold": true,
+      "size": 16,
+      "color": "#000000"
+    }
+  },
+  "fills": {
+    "white": "#FFFFFF",
+    "mergedCell": "#efefef",
+    "summary": "#c9daf8",
+    "metaPrimary": "#F9CB9C",
+    "metaSecondary": "#E3F2FD",
+    "buildingsPrimary": "#A2C4C9",
+    "buildingsSecondary": "#d0e0e3",
+    "servicesPrimary": "#ffe599",
+    "servicesSecondary": "#fff2cc",
+    "infrastructurePrimary": "#b6d7a8",
+    "infrastructureSecondary": "#d9ead3",
+    "transportationPrimary": "#9fc5e8",
+    "transportationSecondary": "#d0e0e3",
+    "revenuePrimary": "#ea9999",
+    "revenueSecondary": "#f4cccc",
+    "assumptionsPrimary": "#a4c2f4",
+    "assumptionsSecondary": "#c9daf8",
+    "energyUsePrimary": "#434343",
+    "energyUseSecondary": "#efefef",
+    "emissionsPrimary": "#000000",
+    "emissionsSecondary": "#efefef"
+  },
+  "numberFormats": {
+    "integer": "#,##0",
+    "decimal2": "#,##0.00",
+    "decimal3": "#,##0.000",
+    "currency": "$#,##0",
+    "currencyDecimal": "$#,##0.00",
+    "percent": "0%",
+    "percentDecimal": "0.0%",
+    "date": "[$-1009]mmm dd, yyyy h:mm AM/PM;@"
+  },
+  "columnWidths": {
+    "scenario": [
+      { "col": "A:B", "width": 150 },
+      { "col": "C:D", "width": 220 },
+      { "col": "E:AK", "width": 100 }
+    ],
+    "summaryTable": [
+      { "col": "A:A", "width": 150 },
+      { "col": "B:B", "width": 250 },
+      { "col": "C:AA", "width": 200 }
+    ],
+    "summaryCharts": [{ "col": "A:AA", "width": 150 }]
+  }
+}

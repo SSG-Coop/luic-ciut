@@ -43,10 +43,10 @@
 <script>
 // # © Copyright 2023, LUIC-CIUT's Contributors
 import { ref, watch, defineComponent } from "vue";
-import neighbourhoodTypesConfig from "@/config/neighbourhoodTypes.js";
-import transportationConfig from "@/config/transportation.js";
+import { neighbourhoodTypesConfig } from 'luic-calculator-core';
+import { transportationConfig } from 'luic-calculator-core';
 import ruleUtils from "@/utils/ruleUtils.js";
-import useCalculatorUtils from "@/utils/calculatorUtils";
+import { useCalculatorUtils } from 'luic-calculator-core';
 import TransportationTypeInputCard from "@/components/TransportationTypeInputCard.vue";
 
 export default defineComponent({

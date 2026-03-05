@@ -7,12 +7,15 @@ import { useExcelStore } from "@/store/excel.js";
 import i18n from "@/plugins/i18n";
 import appConfig from "@/config/appConfig";
 import scenarioUtils from "@/utils/scenarioUtils.js";
-import neighbourhoodTypesConfig from "@/config/neighbourhoodTypes.js";
-import buildingsConfig from "@/config/buildings.js";
-import servicesConfig from "@/config/services";
-import infrastructureConfig from "@/config/infrastructure";
-import transportationConfig from "@/config/transportation";
-import energySourcesConfig from "@/config/energySources.js";
+import {
+  neighbourhoodTypesConfig,
+  buildingsConfig,
+  servicesConfig,
+  infrastructureConfig,
+  transportationConfig,
+  energySourcesConfig,
+  useCalculatorUtils
+} from 'luic-calculator-core';
 import genericUtils from "@/utils/genericUtils";
 import useCalculatorUtils from "@/utils/calculatorUtils.js";
 import { endCol, formatRange } from "@/utils/excelGenericUtils.js";
@@ -290,7 +293,7 @@ export default function useExcelUtils() {
                 vals: [
                   t("forms.fields.floorspaceTotal"),
                   scenario.buildings[_type].qty *
-                    buildingsConfig().homeTypes[_type].size_m2,
+                  buildingsConfig().homeTypes[_type].size_m2,
                   "m2",
                 ],
                 refs: [`totalFloorspace_${_type}`],
@@ -314,8 +317,7 @@ export default function useExcelUtils() {
             ];
             // dynamic formulas
             formulas[`totalFloorspace_${_type}`] = () =>
-              `=${formulaRefs[`floorspacePerUnit_${_type}`]}*${
-                formulaRefs[`numUnits_${_type}`]
+              `=${formulaRefs[`floorspacePerUnit_${_type}`]}*${formulaRefs[`numUnits_${_type}`]
               }`;
             buildingsInfo.forEach((_range, index) => {
               if (index === 0) {
@@ -400,8 +402,7 @@ export default function useExcelUtils() {
             // add dynamic formula
             formulaRefs[`bldgEnergyUse_${_type}`] = `D${currRow}`;
             formulas[`bldgEnergyUse_${_type}`] = () =>
-              `=${formulaRefs[`totalFloorspace_${_type}`]}*${
-                formulaRefs[`eui_${_type}`]
+              `=${formulaRefs[`totalFloorspace_${_type}`]}*${formulaRefs[`eui_${_type}`]
               }*0.001`;
             currRow += 1;
             populateRange(sheet, [t("scenario.emissions")], "C", currRow);
@@ -531,7 +532,7 @@ export default function useExcelUtils() {
             // transportation energy sources
             const isActive =
               "active" in transportationConfig().transportationTypes[_type] &&
-              transportationConfig().transportationTypes[_type].active === true
+                transportationConfig().transportationTypes[_type].active === true
                 ? true
                 : false;
             if (!isActive) {
@@ -750,13 +751,13 @@ export default function useExcelUtils() {
 
           const neighbourhoodTypeObj =
             neighbourhoodTypesConfig().neighbourhoods[
-              scenario.neighbourhoodType
+            scenario.neighbourhoodType
             ];
 
           // buildings assumptions and references
           // general buildings sector
           currRow +=
-              populateSectorReferences(sheet, t("scenario.modules.buildingsRefs"), neighbourhoodTypeObj.sectorReferences.homes.references, currRow)
+            populateSectorReferences(sheet, t("scenario.modules.buildingsRefs"), neighbourhoodTypeObj.sectorReferences.homes.references, currRow)
           // references for each unique building code
           const scenarioEnergyCodes = buildingsConfig().getAllBuildingCodesForScenario(scenario);
           scenarioEnergyCodes.forEach((energyCode) => {
@@ -812,7 +813,7 @@ export default function useExcelUtils() {
               return "active" in
                 transportationConfig().transportationTypes[_type] &&
                 transportationConfig().transportationTypes[_type].active ===
-                  true
+                true
                 ? false
                 : true;
             })
@@ -1350,7 +1351,7 @@ export default function useExcelUtils() {
           // update the workbook map
           generateWorkbookMap();
           // save chartDataSheet
-          createChartDataSheet().then(async() => {
+          createChartDataSheet().then(async () => {
             await genSummaryCharts();
           });
         });
@@ -1454,9 +1455,8 @@ export default function useExcelUtils() {
 
           // add range details to store object - store the range that contains the chart values
           excelStore.$patch((state) => {
-            state.chartDataRanges[_range].range = `${dataStartCol}${
-              startRow + 1
-            }:${dataEndCol}${startRow + 1}`;
+            state.chartDataRanges[_range].range = `${dataStartCol}${startRow + 1
+              }:${dataEndCol}${startRow + 1}`;
           });
           // hide worksheet
           sheet.visibility = Excel.SheetVisibility.hidden;
@@ -1606,7 +1606,7 @@ export default function useExcelUtils() {
                   // get chart titles
                   const chartRangesObj =
                     excelStore.getChartDataRanges[
-                      `${_range}${chartTheme[0]}Source`
+                    `${_range}${chartTheme[0]}Source`
                     ];
                   chart.title.text = chartRangesObj.title;
                   chart.axes.valueAxis.title.text = chartRangesObj.units;
