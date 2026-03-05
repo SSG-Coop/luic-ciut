@@ -57,6 +57,7 @@
 </template>
 
 <script>
+import { useI18n } from 'vue-i18n';
 // # © Copyright 2023, LUIC-CIUT's Contributors
 import { ref, watch, defineComponent, onMounted } from "vue";
 import ruleUtils from "@/utils/ruleUtils.js";
@@ -91,27 +92,28 @@ export default defineComponent({
   emits: ["on-validated", "on-updateQty"],
 
   setup(props, { emit }) {
+    const { t } = useI18n();
     const form = ref();
 
     const quantity = ref(props.qty);
 
-    const itemName = infrastructureConfig().infrastructureTypes[props.infrastructureType].name;
+    const itemName = infrastructureConfig(t).infrastructureTypes[props.infrastructureType].name;
 
     // load default values for capCost and maintCost
     const capCostIntensity = ref(
-      infrastructureConfig().infrastructureTypes[props.infrastructureType]
+      infrastructureConfig(t).infrastructureTypes[props.infrastructureType]
         .capCostIntensity
     );
     const capCost = ref(
-      infrastructureConfig().infrastructureTypes[props.infrastructureType]
+      infrastructureConfig(t).infrastructureTypes[props.infrastructureType]
         .capCostIntensity * props.qty
     );
     const maintCostIntensity = ref(
-      infrastructureConfig().infrastructureTypes[props.infrastructureType]
+      infrastructureConfig(t).infrastructureTypes[props.infrastructureType]
         .maintCostIntensity
     );
     const maintCost = ref(
-      infrastructureConfig().infrastructureTypes[props.infrastructureType]
+      infrastructureConfig(t).infrastructureTypes[props.infrastructureType]
         .maintCostIntensity * props.qty
     );
 

@@ -68,6 +68,7 @@
 </template>
 
 <script>
+import { useI18n } from 'vue-i18n';
 // # © Copyright 2023, LUIC-CIUT's Contributors
 import { ref, onBeforeMount, defineComponent } from "vue";
 import { v4 as uuidv4 } from "uuid";
@@ -91,15 +92,16 @@ export default defineComponent({
   emits: ["on-validated", "on-error"],
 
   setup(props, { emit }) {
+    const { t } = useI18n();
     const form = ref();
     const title = ref("");
     const description = ref("");
     const id = ref("");
-    const allProvinces = regionsConfig().getProvinceNamesIdsAsArray();
+    const allProvinces = regionsConfig(t).getProvinceNamesIdsAsArray();
     const selectedRegion = ref("");
     const selectedYear = ref("");
     const allNeighbourhoods =
-      neighbourhoodTypesConfig().getNeighbourhoodNamesIdsAsArray();
+      neighbourhoodTypesConfig(t).getNeighbourhoodNamesIdsAsArray();
     const selectedNeighbourhood = ref("");
 
     onBeforeMount(() => {

@@ -55,6 +55,7 @@
 </template>
 
 <script>
+import { useI18n } from 'vue-i18n';
 // # © Copyright 2023, LUIC-CIUT's Contributors
 import { ref, watch, defineComponent, onMounted, computed } from "vue";
 import ruleUtils from "@/utils/ruleUtils.js";
@@ -96,12 +97,13 @@ export default defineComponent({
   },
 
   setup(props, { emit }) {
+    const { t } = useI18n();
     const form = ref();
 
     const quantity = ref(props.qty);
 
     const allEnergyCodes =
-      buildingsConfig().getBuildingEnergyCodeNamesIdsAsArray();
+      buildingsConfig(t).getBuildingEnergyCodeNamesIdsAsArray();
     const selectedEnergyCode = ref("");
 
     /**
@@ -109,7 +111,7 @@ export default defineComponent({
      */
     const updateEnergyCode = async () => {
       eui.value =
-        buildingsConfig().buildingEnergyCodes[selectedEnergyCode.value].eui[
+        buildingsConfig(t).buildingEnergyCodes[selectedEnergyCode.value].eui[
           props.homeType
         ];
       await energySourceList.value.validate();
@@ -138,7 +140,7 @@ export default defineComponent({
       if (props.buildingEnergyCode !== null) {
         selectedEnergyCode.value = props.buildingEnergyCode;
         eui.value =
-          buildingsConfig().buildingEnergyCodes[selectedEnergyCode.value].eui[
+          buildingsConfig(t).buildingEnergyCodes[selectedEnergyCode.value].eui[
             props.homeType
           ];
       }
@@ -152,7 +154,7 @@ export default defineComponent({
 
     // the full buildingEnergyCode object from buildings config for the selected code
     const selectedBuildingEnergyCodeObj = computed(() => {
-      return buildingsConfig().buildingEnergyCodes[selectedEnergyCode.value];
+      return buildingsConfig(t).buildingEnergyCodes[selectedEnergyCode.value];
     });
 
     /**

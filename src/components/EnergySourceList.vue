@@ -88,8 +88,8 @@ export default defineComponent({
     const mode = ref(props.initMode); // 'abs' or 'percent'. Initial set by props.initMode. Default is 'percent'
     const allEnergySources =
       props.sectorId !== null
-        ? energySourcesConfig().getEnergySourcesForSector(props.sectorId)
-        : energySourcesConfig().getEnergySourcesAsArray();
+        ? energySourcesConfig(t).getEnergySourcesForSector(props.sectorId)
+        : energySourcesConfig(t).getEnergySourcesAsArray();
     const sourceSelector = ref();
     const sourceSelectorAutocomplete = ref(null); // ref to the autocomplete so we can access the reset function on it
     const sourceSelectorError = ref(false);
@@ -127,7 +127,7 @@ export default defineComponent({
     });
 
     const getSourceFromId = (src) => {
-      return energySourcesConfig().energySources[src];
+      return energySourcesConfig(t).energySources[src];
     };
 
     const removeSource = (id) => {

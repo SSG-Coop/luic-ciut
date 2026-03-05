@@ -59,6 +59,7 @@
 </template>
 
 <script>
+import { useI18n } from 'vue-i18n';
 // # © Copyright 2023, LUIC-CIUT's Contributors
 import { ref, watch, defineComponent, onMounted } from "vue";
 import ruleUtils from "@/utils/ruleUtils.js";
@@ -89,26 +90,27 @@ export default defineComponent({
   emits: ["on-validated"],
 
   setup(props, { emit }) {
+    const { t } = useI18n();
     const form = ref();
 
     const quantity = ref(props.qty);
 
     // load default values for capCost and maintCost
     const capCostIntensity = ref(
-      servicesConfig().serviceTypes[props.serviceType].capCostIntensity
+      servicesConfig(t).serviceTypes[props.serviceType].capCostIntensity
     );
     const capCost = ref(
-      servicesConfig().serviceTypes[props.serviceType].capCostIntensity *
+      servicesConfig(t).serviceTypes[props.serviceType].capCostIntensity *
         props.qty
     );
     const maintCostIntensity = ref(
-      servicesConfig().serviceTypes[props.serviceType].maintCostIntensity
+      servicesConfig(t).serviceTypes[props.serviceType].maintCostIntensity
     );
     const maintCost = ref(
-      servicesConfig().serviceTypes[props.serviceType].maintCostIntensity *
+      servicesConfig(t).serviceTypes[props.serviceType].maintCostIntensity *
         props.qty
     );
-    const units = ref(servicesConfig().serviceTypes[props.serviceType].units);
+    const units = ref(servicesConfig(t).serviceTypes[props.serviceType].units);
 
     // update qty if prop changes from parent
     watch(

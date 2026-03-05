@@ -40,6 +40,7 @@
 </template>
 
 <script>
+import { useI18n } from 'vue-i18n';
 // # © Copyright 2023, LUIC-CIUT's Contributors
 import { ref, watch, defineComponent } from "vue";
 import { neighbourhoodTypesConfig } from 'luic-calculator-core';
@@ -68,6 +69,7 @@ export default defineComponent({
   emits: ["on-validated", "on-error", "clear-error"],
 
   setup(props, { emit }) {
+    const { t } = useI18n();
     const infrastructureForms = ref(null);
 
     const panels = ref([0]); // set the first panel open automatically
@@ -89,7 +91,7 @@ export default defineComponent({
       ) {
         neighbourhoodType.value = props.scenario.neighbourhoodType;
         const neighbourhoodTypeObj =
-          neighbourhoodTypesConfig().neighbourhoods[
+          neighbourhoodTypesConfig(t).neighbourhoods[
             props.scenario.neighbourhoodType
           ].sectorDefaults;
         const _infrastructure = neighbourhoodTypeObj.infrastructure;
@@ -100,7 +102,7 @@ export default defineComponent({
           Object.keys(_infrastructure).forEach((infrastructureType) => {
             infrastructure.value.push({
               id: infrastructureType,
-              name: infrastructureConfig().infrastructureTypes[infrastructureType].name,
+              name: infrastructureConfig(t).infrastructureTypes[infrastructureType].name,
               qty: props.scenario.infrastructure[infrastructureType].qty,
               capCostInt: props.scenario.infrastructure[infrastructureType].capCostIntensity,
               maintCostInt: props.scenario.infrastructure[infrastructureType].maintCostIntensity,
@@ -111,7 +113,7 @@ export default defineComponent({
           Object.keys(_infrastructure).forEach((infrastructureType) => {
             infrastructure.value.push({
               id: infrastructureType,
-              name: infrastructureConfig().infrastructureTypes[infrastructureType].name,
+              name: infrastructureConfig(t).infrastructureTypes[infrastructureType].name,
               qty: neighbourhoodTypeObj.infrastructure[infrastructureType],
               capCostInt: null,
               maintCostInt: null,

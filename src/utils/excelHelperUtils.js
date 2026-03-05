@@ -861,11 +861,11 @@ const populateGWPReferences = (sheet, reference, currRow) => {
   populateRange(sheet, ["CO2", 1], "A", currRow, cellPlainFontFormat);
   currRow += 1;
 
-  const gases = Object.keys(energySourcesConfig().gwp.values);
+  const gases = Object.keys(energySourcesConfig(t).gwp.values);
   gases.forEach((gas) => {
     populateRange(
       sheet,
-      [gas, energySourcesConfig().gwp.values[gas]],
+      [gas, energySourcesConfig(t).gwp.values[gas]],
       "A",
       currRow,
       cellPlainFontFormat

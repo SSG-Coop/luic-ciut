@@ -32,6 +32,7 @@
 </template>
 
 <script>
+import { useI18n } from 'vue-i18n';
 // # © Copyright 2023, LUIC-CIUT's Contributors
 import { defineComponent, computed } from "vue";
 import { neighbourhoodTypesConfig } from 'luic-calculator-core';
@@ -49,11 +50,12 @@ export default defineComponent({
   components: {},
 
   setup(props) {
+    const { t } = useI18n();
     const neighbourhoodIcon = computed(() => {
-      return neighbourhoodTypesConfig().neighbourhoods[props.scenario.neighbourhoodType].icon;
+      return neighbourhoodTypesConfig(t).neighbourhoods[props.scenario.neighbourhoodType].icon;
     });
     const neighbourhoodTypeName = computed(() => {
-      return neighbourhoodTypesConfig().neighbourhoods[props.scenario.neighbourhoodType].name;
+      return neighbourhoodTypesConfig(t).neighbourhoods[props.scenario.neighbourhoodType].name;
     });
     const datetimeModifiedFormatted = computed(() => {
       const _date = new Date(props.scenario.datetimeModified);

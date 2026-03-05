@@ -1,6 +1,9 @@
 // © Copyright 2023, LUIC-CIUT's Contributors
 // composition functions using neighbourhoodTypes config data
 import { neighbourhoodTypesConfig } from 'luic-calculator-core';
+import i18n from '@/plugins/i18n';
+const t = i18n.global.t;
+
 
 export default function useNeigbhourhoodTypeUtils() {
 
@@ -11,7 +14,7 @@ export default function useNeigbhourhoodTypeUtils() {
    * @returns {Object} - a references object containing a description and optional array of references
    */
   const getReferencesForNeighbourhoodType = (neighourhoodType, sector = null) => {
-    const allRefs = 'sectorReferences' in neighbourhoodTypesConfig().neighbourhoods[neighourhoodType] ? neighbourhoodTypesConfig().neighbourhoods[neighourhoodType].sectorReferences : {};
+    const allRefs = 'sectorReferences' in neighbourhoodTypesConfig(t).neighbourhoods[neighourhoodType] ? neighbourhoodTypesConfig(t).neighbourhoods[neighourhoodType].sectorReferences : {};
     if (sector !== null) {
       const sectorRefs = sector in allRefs ? allRefs[sector] : {};
       return sectorRefs;

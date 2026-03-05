@@ -41,6 +41,7 @@
 </template>
 
 <script>
+import { useI18n } from 'vue-i18n';
 // # © Copyright 2023, LUIC-CIUT's Contributors
 import { ref, watch, defineComponent } from "vue";
 import { neighbourhoodTypesConfig } from 'luic-calculator-core';
@@ -70,6 +71,7 @@ export default defineComponent({
   emits: ["on-validated", "on-error", "clear-error"],
 
   setup(props, { emit }) {
+    const { t } = useI18n();
     const transportationForms = ref(null);
 
     const panels = ref([0]); // set the first panel open automatically
@@ -91,7 +93,7 @@ export default defineComponent({
       ) {
         neighbourhoodType.value = props.scenario.neighbourhoodType;
         const neighbourhoodTypeObj =
-          neighbourhoodTypesConfig().neighbourhoods[
+          neighbourhoodTypesConfig(t).neighbourhoods[
             props.scenario.neighbourhoodType
           ].sectorDefaults;
         const _transportation = neighbourhoodTypeObj.transportation;
@@ -102,13 +104,13 @@ export default defineComponent({
           Object.keys(_transportation).forEach((transportationType) => {
             transportation.value.push({
               id: transportationType,
-              name: transportationConfig().transportationTypes[
+              name: transportationConfig(t).transportationTypes[
                 transportationType
               ].name,
               qty: props.scenario.transportation[transportationType].qty,
               active:
                 "active" in
-                transportationConfig().transportationTypes[transportationType]
+                transportationConfig(t).transportationTypes[transportationType]
                   ? true
                   : false,
               energySources:
@@ -120,13 +122,13 @@ export default defineComponent({
           Object.keys(_transportation).forEach((transportationType) => {
             transportation.value.push({
               id: transportationType,
-              name: transportationConfig().transportationTypes[
+              name: transportationConfig(t).transportationTypes[
                 transportationType
               ].name,
               qty: neighbourhoodTypeObj.transportation[transportationType],
               active:
                 "active" in
-                transportationConfig().transportationTypes[transportationType]
+                transportationConfig(t).transportationTypes[transportationType]
                   ? true
                   : false,
             });
@@ -212,16 +214,16 @@ export default defineComponent({
       transportationForms.value.forEach((_form) => {
         const energyUseZero =
           ("active" in
-            transportationConfig().transportationTypes[
+            transportationConfig(t).transportationTypes[
               _form.transportationType
             ] &&
-            transportationConfig().transportationTypes[_form.transportationType]
+            transportationConfig(t).transportationTypes[_form.transportationType]
               .active) ||
           _form.quantity == 0
             ? true
             : false;
         const totalHomes =
-          neighbourhoodTypesConfig().totalHomesForNeighbourhood(
+          neighbourhoodTypesConfig(t).totalHomesForNeighbourhood(
             props.scenario.buildings
           );
         const energyUse = energyUseZero

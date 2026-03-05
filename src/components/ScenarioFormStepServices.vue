@@ -38,6 +38,7 @@
 </template>
 
 <script>
+import { useI18n } from 'vue-i18n';
 // # © Copyright 2023, LUIC-CIUT's Contributors
 import { ref, computed, watch, defineComponent } from "vue";
 import { neighbourhoodTypesConfig, servicesConfig } from 'luic-calculator-core';
@@ -66,6 +67,7 @@ export default defineComponent({
   emits: ["on-validated", "on-error", "clear-error"],
 
   setup(props, { emit }) {
+    const { t } = useI18n();
     const serviceForms = ref(null);
 
     const panels = ref([0]); // set the first panel open automatically
@@ -92,7 +94,7 @@ export default defineComponent({
       ) {
         neighbourhoodType.value = props.scenario.neighbourhoodType;
         const neighbourhoodTypeObj =
-          neighbourhoodTypesConfig().neighbourhoods[
+          neighbourhoodTypesConfig(t).neighbourhoods[
             props.scenario.neighbourhoodType
           ].sectorDefaults;
         const _services = neighbourhoodTypeObj.services;
@@ -103,14 +105,14 @@ export default defineComponent({
           Object.keys(props.scenario.services).forEach((serviceType) => {
             services.value.push({
               id: serviceType,
-              name: servicesConfig().serviceTypes[serviceType].name,
+              name: servicesConfig(t).serviceTypes[serviceType].name,
               qty:
                 neighbourhoodTypeObj.services[serviceType] *
-                neighbourhoodTypesConfig().totalHomesForNeighbourhood(
+                neighbourhoodTypesConfig(t).totalHomesForNeighbourhood(
                   props.scenario.buildings
                 ),
               units: `${
-                servicesConfig().serviceTypes[serviceType].units.split("$/")[1]
+                servicesConfig(t).serviceTypes[serviceType].units.split("$/")[1]
               }s`,
               capCostInt: props.scenario.services[serviceType].capCostIntensity,
               maintCostInt:
@@ -122,14 +124,14 @@ export default defineComponent({
           Object.keys(_services).forEach((serviceType) => {
             services.value.push({
               id: serviceType,
-              name: servicesConfig().serviceTypes[serviceType].name,
+              name: servicesConfig(t).serviceTypes[serviceType].name,
               qty:
                 neighbourhoodTypeObj.services[serviceType] *
-                neighbourhoodTypesConfig().totalHomesForNeighbourhood(
+                neighbourhoodTypesConfig(t).totalHomesForNeighbourhood(
                   props.scenario.buildings
                 ),
               units: `${
-                servicesConfig().serviceTypes[serviceType].units.split("$/")[1]
+                servicesConfig(t).serviceTypes[serviceType].units.split("$/")[1]
               }s`,
               capCostInt: null,
               maintCostInt: null,

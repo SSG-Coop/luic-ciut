@@ -41,6 +41,7 @@
 </template>
 
 <script>
+import { useI18n } from 'vue-i18n';
 // # © Copyright 2023, LUIC-CIUT's Contributors
 import { ref, computed, watch, defineComponent, onMounted } from "vue";
 import { transportationConfig } from 'luic-calculator-core';
@@ -75,21 +76,22 @@ export default defineComponent({
   emits: ["on-updateQty"],
 
   setup(props, { emit }) {
+    const { t } = useI18n();
     const form = ref();
 
     const quantity = ref(props.qty);
 
     const isActiveTransport = ref(
       "active" in
-        transportationConfig().transportationTypes[props.transportationType] &&
-        transportationConfig().transportationTypes[props.transportationType]
+        transportationConfig(t).transportationTypes[props.transportationType] &&
+        transportationConfig(t).transportationTypes[props.transportationType]
           .active
         ? true
         : false
     );
 
     const activeIcon = computed(() => {
-      return transportationConfig().transportationTypes[
+      return transportationConfig(t).transportationTypes[
         props.transportationType
       ].icon;
     });

@@ -17,7 +17,6 @@ import {
   useCalculatorUtils
 } from 'luic-calculator-core';
 import genericUtils from "@/utils/genericUtils";
-import useCalculatorUtils from "@/utils/calculatorUtils.js";
 import { endCol, formatRange } from "@/utils/excelGenericUtils.js";
 import {
   initChartDataRanges,
@@ -226,7 +225,7 @@ export default function useExcelUtils() {
             [t("forms.fields.buildOutYear"), scenario.year],
             [
               t("forms.fields.neighbourhoodType"),
-              neighbourhoodTypesConfig().neighbourhoods[
+              neighbourhoodTypesConfig(t).neighbourhoods[
                 scenario.neighbourhoodType
               ].name,
             ],
@@ -271,7 +270,7 @@ export default function useExcelUtils() {
             const buildingsInfo = [
               // range values and dynamic cell references
               {
-                vals: [buildingsConfig().homeTypes[_type].name],
+                vals: [buildingsConfig(t).homeTypes[_type].name],
                 format: cellHeadingFontFormat,
               },
               {
@@ -284,7 +283,7 @@ export default function useExcelUtils() {
               {
                 vals: [
                   t("forms.fields.floorspacePerUnit"),
-                  buildingsConfig().homeTypes[_type].size_m2,
+                  buildingsConfig(t).homeTypes[_type].size_m2,
                   "m2",
                 ],
                 refs: [`floorspacePerUnit_${_type}`],
@@ -293,7 +292,7 @@ export default function useExcelUtils() {
                 vals: [
                   t("forms.fields.floorspaceTotal"),
                   scenario.buildings[_type].qty *
-                  buildingsConfig().homeTypes[_type].size_m2,
+                  buildingsConfig(t).homeTypes[_type].size_m2,
                   "m2",
                 ],
                 refs: [`totalFloorspace_${_type}`],
@@ -301,7 +300,7 @@ export default function useExcelUtils() {
               {
                 vals: [
                   t("forms.fields.buildingEnergyCodeShort"),
-                  buildingsConfig().buildingEnergyCodes[
+                  buildingsConfig(t).buildingEnergyCodes[
                     scenario.buildings[_type].buildingEnergyCode
                   ].name,
                 ],
@@ -362,7 +361,7 @@ export default function useExcelUtils() {
               const srcRangeVals = [];
               srcRangeVals.push(
                 // todo format percentages
-                energySourcesConfig().energySources[src].name,
+                energySourcesConfig(t).energySources[src].name,
                 scenario.buildings[_type].energySources[src].value,
                 "%"
               );
@@ -445,7 +444,7 @@ export default function useExcelUtils() {
                 scenarioServicesCellFillFormatPrimary,
                 scenarioServicesCellFillFormatSecondary,
               ],
-              servicesConfig().serviceTypes,
+              servicesConfig(t).serviceTypes,
               currRow
             ) + 1;
 
@@ -461,7 +460,7 @@ export default function useExcelUtils() {
                 scenarioInfrastructureCellFillFormatPrimary,
                 scenarioInfrastructureCellFillFormatSecondary,
               ],
-              infrastructureConfig().infrastructureTypes,
+              infrastructureConfig(t).infrastructureTypes,
               currRow
             ) + 1;
 
@@ -485,7 +484,7 @@ export default function useExcelUtils() {
             transportationInfo.push(
               // range values set up in arrays of [[vals], {labelformat}]
               [
-                [transportationConfig().transportationTypes[_type].name],
+                [transportationConfig(t).transportationTypes[_type].name],
                 cellHeadingFontFormat,
               ],
               [
@@ -531,8 +530,8 @@ export default function useExcelUtils() {
             currRow += transportationInfo.length + 1; // add an extra space between each type
             // transportation energy sources
             const isActive =
-              "active" in transportationConfig().transportationTypes[_type] &&
-                transportationConfig().transportationTypes[_type].active === true
+              "active" in transportationConfig(t).transportationTypes[_type] &&
+                transportationConfig(t).transportationTypes[_type].active === true
                 ? true
                 : false;
             if (!isActive) {
@@ -545,7 +544,7 @@ export default function useExcelUtils() {
                 const srcRangeVals = [];
                 srcRangeVals.push(
                   // todo format percentages
-                  energySourcesConfig().energySources[src].name,
+                  energySourcesConfig(t).energySources[src].name,
                   scenario.transportation[_type].energySources[src].value,
                   "%"
                 );
@@ -750,7 +749,7 @@ export default function useExcelUtils() {
           currRow += 1;
 
           const neighbourhoodTypeObj =
-            neighbourhoodTypesConfig().neighbourhoods[
+            neighbourhoodTypesConfig(t).neighbourhoods[
             scenario.neighbourhoodType
             ];
 
@@ -759,7 +758,7 @@ export default function useExcelUtils() {
           currRow +=
             populateSectorReferences(sheet, t("scenario.modules.buildingsRefs"), neighbourhoodTypeObj.sectorReferences.homes.references, currRow)
           // references for each unique building code
-          const scenarioEnergyCodes = buildingsConfig().getAllBuildingCodesForScenario(scenario);
+          const scenarioEnergyCodes = buildingsConfig(t).getAllBuildingCodesForScenario(scenario);
           scenarioEnergyCodes.forEach((energyCode) => {
             // append energyCode name to start of references list
             const references = 'references' in energyCode ? JSON.parse(JSON.stringify(energyCode.references)) : [];
@@ -811,8 +810,8 @@ export default function useExcelUtils() {
           transportationTypes
             .filter((_type) => {
               return "active" in
-                transportationConfig().transportationTypes[_type] &&
-                transportationConfig().transportationTypes[_type].active ===
+                transportationConfig(t).transportationTypes[_type] &&
+                transportationConfig(t).transportationTypes[_type].active ===
                 true
                 ? false
                 : true;
@@ -820,7 +819,7 @@ export default function useExcelUtils() {
             .forEach((_type) => {
               populateRange(
                 sheet,
-                [transportationConfig().transportationTypes[_type].name],
+                [transportationConfig(t).transportationTypes[_type].name],
                 "A",
                 currRow
               );
@@ -831,8 +830,8 @@ export default function useExcelUtils() {
               energySources.forEach((src, index) => {
                 const srcRangeVals = [];
                 srcRangeVals.push(
-                  energySourcesConfig().energySources[src].name,
-                  transportationConfig().transportationTypes[_type]
+                  energySourcesConfig(t).energySources[src].name,
+                  transportationConfig(t).transportationTypes[_type]
                     .fuelConsumption[src],
                   "MJ/100km"
                 );
@@ -873,7 +872,7 @@ export default function useExcelUtils() {
           currRow += 1;
 
           const scenarioEnergySources =
-            energySourcesConfig().getAllEnergySourcesForScenario(scenario);
+            energySourcesConfig(t).getAllEnergySourcesForScenario(scenario);
           const yearIndex = scenario.year - appConfig().startYear;
           currRow +=
             populateEmissionsFactors(
@@ -886,7 +885,7 @@ export default function useExcelUtils() {
           // GWP
           currRow += populateGWPReferences(
             sheet,
-            energySourcesConfig().gwp.references[0],
+            energySourcesConfig(t).gwp.references[0],
             currRow
           );
 
@@ -946,7 +945,7 @@ export default function useExcelUtils() {
         // get total homes for later calculations
         scenarios.forEach((scenario) => {
           scenario.totalHomes =
-            neighbourhoodTypesConfig().totalHomesForNeighbourhood(
+            neighbourhoodTypesConfig(t).totalHomesForNeighbourhood(
               scenario.buildings
             );
         });
@@ -1075,9 +1074,9 @@ export default function useExcelUtils() {
           // BUILDINGS
           let sectionStart = currRow;
           populateRange(sheet, [t("scenario.modules.buildings")], "A", currRow);
-          const buildingTypes = Object.keys(buildingsConfig().homeTypes).map(
+          const buildingTypes = Object.keys(buildingsConfig(t).homeTypes).map(
             (_type) => [
-              buildingsConfig().homeTypes[_type].name,
+              buildingsConfig(t).homeTypes[_type].name,
               `buildings.${_type}.qty`,
             ]
           );
@@ -1178,9 +1177,9 @@ export default function useExcelUtils() {
             currRow
           );
           const transportationTypes = Object.keys(
-            transportationConfig().transportationTypes
+            transportationConfig(t).transportationTypes
           ).map((_type) => [
-            transportationConfig().transportationTypes[_type].name,
+            transportationConfig(t).transportationTypes[_type].name,
             `transportation.${_type}.qty`,
             _type,
           ]);

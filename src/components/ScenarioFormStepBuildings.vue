@@ -40,6 +40,7 @@
 </template>
 
 <script>
+import { useI18n } from 'vue-i18n';
 // # © Copyright 2023, LUIC-CIUT's Contributors
 import { ref, watch, defineComponent } from "vue";
 import { neighbourhoodTypesConfig } from 'luic-calculator-core';
@@ -70,6 +71,7 @@ export default defineComponent({
   emits: ["on-validated", "on-error", "clear-error"],
 
   setup(props, { emit }) {
+    const { t } = useI18n();
     const buildingForms = ref(null);
 
     const panels = ref([0]); // set the first panel open automatically
@@ -91,7 +93,7 @@ export default defineComponent({
       ) {
         neighbourhoodType.value = props.scenario.neighbourhoodType;
         const neighbourhoodTypeObj =
-          neighbourhoodTypesConfig().neighbourhoods[
+          neighbourhoodTypesConfig(t).neighbourhoods[
             props.scenario.neighbourhoodType
           ].sectorDefaults;
         const _homes = neighbourhoodTypeObj.homes;
@@ -102,7 +104,7 @@ export default defineComponent({
           Object.keys(props.scenario.buildings).forEach((homeType) => {
             homes.value.push({
               id: homeType,
-              name: buildingsConfig().homeTypes[homeType].name,
+              name: buildingsConfig(t).homeTypes[homeType].name,
               qty: props.scenario.buildings[homeType].qty,
               eui: props.scenario.buildings[homeType].eui,
               buildingEnergyCode: props.scenario.buildings[homeType].buildingEnergyCode,
@@ -114,7 +116,7 @@ export default defineComponent({
           Object.keys(_homes).forEach((homeType) => {
             homes.value.push({
               id: homeType,
-              name: buildingsConfig().homeTypes[homeType].name,
+              name: buildingsConfig(t).homeTypes[homeType].name,
               qty: neighbourhoodTypeObj.homes[homeType],
               buildingEnergyCode: null,
               eui: 0,
@@ -202,7 +204,7 @@ export default defineComponent({
       // collect the buildings data
       buildingForms.value.forEach((_form) => {
         const energyUse = parseFloat(_form.quantity) *
-            buildingsConfig().homeTypes[_form.homeType].size_m2 *
+            buildingsConfig(t).homeTypes[_form.homeType].size_m2 *
             parseFloat(_form.eui);
         scenario.buildings[_form.homeType] = {
           qty: _form.quantity,

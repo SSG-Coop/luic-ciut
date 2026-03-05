@@ -24,6 +24,7 @@
 </template>
 
 <script>
+import { useI18n } from 'vue-i18n';
 // # © Copyright 2023, LUIC-CIUT's Contributors
 import { defineComponent, computed } from "vue";
 import { neighbourhoodTypesConfig } from 'luic-calculator-core';
@@ -49,29 +50,30 @@ export default defineComponent({
   components: {},
 
   setup(props) {
+    const { t } = useI18n();
     const neighbourhoodIcon = computed(() => {
-      return neighbourhoodTypesConfig().neighbourhoods[props.neighbourhoodType]
+      return neighbourhoodTypesConfig(t).neighbourhoods[props.neighbourhoodType]
         .icon;
     });
     const neighbourhoodTypeName = computed(() => {
-      return neighbourhoodTypesConfig().neighbourhoods[props.neighbourhoodType]
+      return neighbourhoodTypesConfig(t).neighbourhoods[props.neighbourhoodType]
         .name;
     });
     const totalHomes = computed(() => {
       return "buildings" in props.scenario
-        ? neighbourhoodTypesConfig().totalHomesForNeighbourhood(
+        ? neighbourhoodTypesConfig(t).totalHomesForNeighbourhood(
             props.scenario.buildings
           )
-        : neighbourhoodTypesConfig().totalHomesForNeighbourhoodDefault(
+        : neighbourhoodTypesConfig(t).totalHomesForNeighbourhoodDefault(
             props.neighbourhoodType
           );
     });
     const neighbourhoodDescription = computed(() => {
-      return neighbourhoodTypesConfig().neighbourhoods[props.neighbourhoodType]
+      return neighbourhoodTypesConfig(t).neighbourhoods[props.neighbourhoodType]
         .description;
     });
     const developmentType = computed(() => {
-      return neighbourhoodTypesConfig().neighbourhoods[props.neighbourhoodType]
+      return neighbourhoodTypesConfig(t).neighbourhoods[props.neighbourhoodType]
         .developmentType;
     });
 

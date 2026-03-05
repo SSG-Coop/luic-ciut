@@ -97,7 +97,7 @@ export default defineComponent({
       ) {
         neighbourhoodType.value = props.scenario.neighbourhoodType;
         const neighbourhoodTypeObj =
-          neighbourhoodTypesConfig().neighbourhoods[
+          neighbourhoodTypesConfig(t).neighbourhoods[
             props.scenario.neighbourhoodType
           ].sectorDefaults;
         const _homes = neighbourhoodTypeObj.homes;
@@ -110,7 +110,7 @@ export default defineComponent({
         Object.keys(_homes).forEach((homeType) => {
           homes.value.push({
             id: homeType,
-            name: buildingsConfig().homeTypes[homeType].name,
+            name: buildingsConfig(t).homeTypes[homeType].name,
           });
           // setup value refs for tracking input vals
           sources.value.forEach((src) => {
