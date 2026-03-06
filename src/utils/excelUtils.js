@@ -1280,7 +1280,7 @@ export default function useExcelUtils() {
               scenarioEnergyUseCellFillFormatSecondary, // row format
               `GJ/${t("general.dwelling")}/${t("general.year").toLowerCase()}`, // units
               `${t("general.total")} GJ/${t("general.year").toLowerCase()}`, // total units
-              useCalculatorUtils().sumEnergyForScenario, // sum function
+              useCalculatorUtils().sumEnergyForScenarioGJ, // sum function
               "energy", // chartRange name
             ],
             [
